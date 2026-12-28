@@ -88,3 +88,6 @@ footer{margin-top:50px;background:var(--ink);color:white;font-size:.92rem;paddin
 @media(max-width:850px){.nav{justify-content:center}.hero{grid-template-columns:1fr 1fr;gap:4%}.hero h1{font-size:3.12rem}.plain{margin-left:0}.routes{gap:17px}.twocol{gap:24px}}
 @media(max-width:710px){body{font-size:16px}.hero,.trio,.twocol,.routes,#chapters{grid-template-columns:1fr}.hero{gap:25px;padding:34px 0}.specimen{margin-right:8px}.hero h1{font-size:clamp(2.55rem,11vw,4rem)}nav{gap:9px 16px;justify-content:center;font-size:.84rem}.nav{padding:12px 0;gap:13px}.head,.block,.overview{padding:30px 0}.plain{margin:12px 6px}.trio{gap:16px}.trio label{gap:6px}.toolbar{gap:10px}.toolbar label,select{width:100%}.toolbar select{margin-top:5px}.twocol{padding:22px 0}.pager button{padding:11px;font-size:.9rem}.pager{gap:5px}.casefile{padding:20px}footer .wrap{flex-direction:column}.routes a{padding:16px 0}.file button{padding:10px}h3{font-size:1.55rem}.file div{min-width:180px}}
 @media print{nav,button,.toolbar,.button,footer{display:none}.twocol{display:block}body{font-size:11pt}.scroll{max-height:none}pre{padding:0}}
+
+main:focus-visible{outline:none}
+@media(max-width:420px){.nav nav{gap:10px 13px}.pager button{font-size:.85rem;padding:9px}.pager{font-size:.85rem}.plain{margin-left:0}.file div{min-width:165px;overflow-wrap:anywhere}}
