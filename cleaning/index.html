@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patient Registry Data Cleaning | A masterclass with Danielle Boyce</title>
+<meta name="description" content="Practice patient registry data cleaning with synthetic records. Review write-ins, audit nine linked tables and request documentation for 12 file types.">
+<link rel="stylesheet" href="style.css">
+<script defer src="materials.js"></script><script defer src="practice.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to practice</a>
+<header><div class="wrap nav"><a href="#home" class="logo"><span aria-hidden="true">&gt;</span> Registry masterclass</a>
+<nav aria-label="Sections"><a href="#home">Overview</a><a href="#cases">Case practice</a><a href="#audit">Release audit</a><a href="#handoff">File handoff</a><a href="#templates">Templates</a></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<noscript>Enable JavaScript to use the exercises. You can still download the <a href="Synthetic_Audit.zip">synthetic audit</a> and the <a href="Registry_Templates.zip">templates</a>.</noscript>
+<section id="home">
+<div class="hero">
+<div><div class="kicker">Book companion &nbsp; / &nbsp; Danielle Boyce</div>
+<h1>Patient Registry<br>Data Cleaning</h1>
+<p class="intro">A masterclass for patient-led research teams. Practice deciding what you can correct, when to ask a family and what to leave flagged for a researcher.</p>
+<a class="button" href="#cases">Try your first case <span>→</span></a> <a class="plain" href="#templates">Get the templates</a>
+</div>
+<aside class="specimen">
+<div class="kicker">Synthetic record &nbsp; / &nbsp; Q · 01</div>
+<div class="pair"><div><small>Source</small><strong><em>&gt;</em>60</strong></div><div><small>Export</small><strong>60</strong></div></div>
+<h2>One missing character changes the answer.</h2><p>Which file would you trust to count results strictly above 60?</p>
+<details><summary>See the decision</summary><p>The source establishes a lower bound. Repair the export to keep the sign. An exact 60 would lead to a different count.</p></details></aside></div>
+<div class="band"><strong>All practice records are synthetic.</strong> No sign-in or uploads. Choices stay in this tab and clear when you reload.</div>
+<div class="overview"><div class="kicker">Choose a workshop</div><h2>What’s on your desk today?</h2>
+<div class="routes">
+<a href="#cases"><b>01</b><h3>A surprising answer</h3><p>Work through 12 decisions about family history, survey design, clinical records and large files.</p><span>Practice cases →</span></a>
+<a href="#audit"><b>02</b><h3>A release to review</h3><p>Check nine related tables. Compare flags before and after review, then brief a researcher.</p><span>Run the audit →</span></a>
+<a href="#handoff"><b>03</b><h3>A file you’ve never seen</h3><p>Choose a file type and create a request for the documentation you still need.</p><span>Build a request →</span></a></div></div>
+<div class="overview"><div class="kicker">Reader’s guide</div><h2>Find your chapter</h2><div id="chapters"></div></div>
+</section>
+<section id="cases" hidden>
+<div class="head"><div class="kicker">01 / Case practice · Synthetic data</div><h1>What would you do?</h1><p>Choose the best next step. Compare your reasoning with a sample entry for the review log.</p></div>
+<div class="toolbar"><label>Practice topic <select id="filter"><option value="">All cases</option><option>Family history</option><option>Surveys</option><option>Clinical records</option><option>Large files</option></select></label><span id="score"></span><button id="reset" class="subtle">Start over</button></div>
+<div id="case"></div>
+<div class="pager"><button id="prev" class="outline">← Previous</button><span id="counter"></span><button id="next">Next case →</button></div>
+</section>
+<section id="audit" hidden>
+<div class="head"><div class="kicker">02 / Chapter 14 · Synthetic data</div><h1>Review the release</h1><p>A researcher wants family history counts, laboratory comparisons and aligned sensor times. You have nine tables and a June 30, 2026 cutoff. What can you deliver?</p>
+<a class="button" href="Synthetic_Audit.zip" download>Download the audit <span>↓</span></a>
+<p class="mini">ZIP with nine CSVs, a worksheet, dictionary, decisions, answers and an optional Python checker. You can complete the exercise here or in a spreadsheet.</p></div>
+<div class="block"><h2>1. Inspect the original files</h2><p>Switch between the original and exported laboratory results. Match each export’s source ID to the original row ID. Check who saw the travel question. Look for the tube that never received a result.</p><label>Table <select id="tables"></select></label><div id="rows"></div></div>
+<div class="block"><h2>2. Predict the counts</h2><p>TEST01 is a confirmed demonstration account. One lab export row is a confirmed extra copy. The family question includes all biological relatives. Treat an explicit contradiction as unresolved. Use the revised release for these three counts.</p>
+<form id="predict"><div class="trio">
+<label>How many participants remain?<select id="people" required></select></label>
+<label>How many saw the travel item?<select id="travel" required></select></label>
+<label>How many family records support Parkinson’s after review?<select id="pd" required></select></label></div><button>Check my counts</button></form><div id="result" aria-live="polite"></div></div>
+<div class="block"><h2>3. Reconcile the findings</h2><p>Each rule counts the records eligible for that check. See which flags clear after applying the documented decisions.</p><button id="run">Run the 11 checks</button><div id="auditout" aria-live="polite"></div></div>
+</section>
+<section id="handoff" hidden>
+<div class="head"><div class="kicker">03 / File handoff</div><h1>Ask for the right files</h1><p>Choose a delivery. Check off the documentation you already have. The draft request below will list what’s missing. Use it with a laboratory, a hospital or a device partner.</p></div>
+<div class="toolbar"><label>Delivery <select id="types"></select></label><button class="subtle" id="clear">Clear this checklist</button></div>
+<div id="typeintro"></div><div class="twocol" id="checks"></div>
+<div class="block"><div class="kicker" id="need"></div><h2>Draft request</h2><p>Review this wording before using your approved contact channel. This page never sends messages.</p><pre id="request"></pre><button id="download">Save request as text ↓</button> <button class="outline" id="fullcheck">Save full checklist ↓</button></div>
+</section>
+<section id="templates" hidden>
+<div class="head"><div class="kicker">04 / Working files</div><h1>Registry templates</h1><p>Start with the dictionary, one rule and one flag. Each CSV includes a synthetic example. Import codes as text and remove the example before using a private copy in your approved workspace.</p><a class="button" href="Registry_Templates.zip" download>All 12 templates and guide <span>↓</span></a></div>
+<div id="files"></div><div class="block"><h2>For the methods meeting</h2><p>Open a reference in a new tab.</p>
+<ul class="sources"><li><a href="https://pubmed.ncbi.nlm.nih.gov/27713905/">Kahn and colleagues on health data quality terminology</a></li><li><a href="https://cde.nlm.nih.gov/about">NIH Common Data Element Repository</a></li><li><a href="https://ohdsi.github.io/CommonDataModel/cdm54.html">OMOP common data model v5.4</a></li><li><a href="https://ohdsi.github.io/DataQualityDashboard/">OHDSI Data Quality Dashboard</a></li><li><a href="https://www.hl7.org/fhir/R4/familymemberhistory.html">FHIR family history records</a></li><li><a href="https://grants.nih.gov/policy-and-compliance/policy-topics/sharing-policies/dms/selecting-a-data-repository">NIH guidance on selecting a repository</a></li></ul></div>
+</section>
+</main>
+<footer><div class="wrap"><b>Danielle Boyce</b><span>Patient Registry Data Cleaning</span><a href="https://boycelab.github.io/registries101/">Patient Registries 101 ↗</a></div></footer>
+</body></html>
